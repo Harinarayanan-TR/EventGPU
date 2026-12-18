@@ -18,21 +18,15 @@ EventGPU is an experimental compute and rendering toolkit for Linux x86-64. Its 
 | Singularity | The [4K black-hole rendering example](Example/Singularity/) contains the renderer and configuration for 7,200 frames at 4096 × 2160 and 30 fps. See the [scene configuration](Example/Singularity/singularity/edition.json) and [4K and 8K stills](Example/Singularity/Stills/). |
 | Star Explosion | The [post-credit scene example](Example/Star%20Explosion/) includes the procedural shock-breakout [model](Example/Star%20Explosion/eventray5/model.py) and [GLSL shader](Example/Star%20Explosion/eventray5/shock.glsl) rendered through EventGPU’s OpenGL compute grid. |
 
-The rendering examples preserve their production source layout. Their original workflows rely on local build products, generated assets, and host-specific paths. The CPU commands below are the starting point for a fresh checkout.
-
 ## Quick start
 
-From the repository root, use Python 3.10 or newer to run the reference backend. The native backend also requires GCC with C11 support, glibc, binutils, and a POSIX shell.
+Run the CPU reference demo from the repository root with Python 3.10 or newer.
 
 ```sh
-./bin/eventgpu info
-./bin/eventgpu validate examples/dense.json
 ./bin/eventgpu --backend reference demo
-
-./tools/build
-./bin/eventgpu --backend cpu demo
-python3 -B -m unittest discover -s tests -v
 ```
+
+See [Getting started](docs/GETTING_STARTED.md) for native builds, tests and rendering example requirements.
 
 ## Tested hardware
 
