@@ -1,0 +1,12 @@
+#!/bin/sh
+# Single local check for a clean, idle CI worker. Never use on the film host during production.
+set -eu
+export LC_ALL=C
+./tools/build
+before=$(sha256sum .local/build/libeventgpu.so)
+./tools/build
+test "$before" = "$(sha256sum .local/build/libeventgpu.so)"
+python3 -B -m unittest discover -s tests -v
+./bin/eventgpu validate examples/dense.json
+./bin/eventgpu --backend cpu demo
+./bin/eventgpu --backend reference demo

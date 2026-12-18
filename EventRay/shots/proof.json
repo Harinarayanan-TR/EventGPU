@@ -1,0 +1,4 @@
+[
+  ["render","renders/proof-ir.png","--mode","imax","--style","infrared","--size","384x216","--samples","2"],
+  ["movie","renders/eclipse-pq.mp4","--mode","cinema","--style","eclipse","--size","640x360","--track","orbit","--fps","24","--seconds","1","--samples","2","--speed","450","--path-fraction","0.1","--hdr"]
+]

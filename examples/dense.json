@@ -1,0 +1,6 @@
+{
+  "version": 2,
+  "inputs": {"a":["f32",2,3], "b":["f32",3,2]},
+  "ops": [["z","matmul","a","b"],["y","relu","z"]],
+  "output": "y"
+}

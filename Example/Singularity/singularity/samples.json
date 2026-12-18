@@ -1,0 +1,125 @@
+{
+  "revision": "440300901dfe9275fd84e0b7763af1f8443ae62e",
+  "files": {
+    "horn": {
+      "path": "Brass/F Horn/sus/MOHorn_sus_D2_v1_1.wav",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e63cadc76d2b3e56ee26ad558e52fd633cc8c4b1",
+      "size": 2500360,
+      "url": "https://api.github.com/repos/sgossner/VSCO-2-CE/git/blobs/e63cadc76d2b3e56ee26ad558e52fd633cc8c4b1"
+    },
+    "brass": {
+      "path": "Brass/Tenor Trombone/sus/tenortbn_sus_A#1_v1_1.wav",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "bebc48d3e9e0a15c375bfb331d8c0034d2bf3d52",
+      "size": 3153736,
+      "url": "https://api.github.com/repos/sgossner/VSCO-2-CE/git/blobs/bebc48d3e9e0a15c375bfb331d8c0034d2bf3d52"
+    },
+    "cello": {
+      "path": "Strings/Cello Section/susvib/susvib_D2_v1_1.wav",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8076f809d4f6a8057f3835e12d22751a25e39252",
+      "size": 2550956,
+      "url": "https://api.github.com/repos/sgossner/VSCO-2-CE/git/blobs/8076f809d4f6a8057f3835e12d22751a25e39252"
+    },
+    "basses": {
+      "path": "Strings/Solo Contrabass/SusVib/BKCtbss_SusVib_A#0_v1_rr1.wav",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6121cdd1a2011599c3f016c8bba312902d8dff5f",
+      "size": 1336820,
+      "url": "https://api.github.com/repos/sgossner/VSCO-2-CE/git/blobs/6121cdd1a2011599c3f016c8bba312902d8dff5f"
+    },
+    "violin": {
+      "path": "Strings/Violin Section/susVib/VlnEns_susVib_A3_v1.wav",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ec84b89a4b93ecdc7e23d0c023b897b6f151bca7",
+      "size": 1890316,
+      "url": "https://api.github.com/repos/sgossner/VSCO-2-CE/git/blobs/ec84b89a4b93ecdc7e23d0c023b897b6f151bca7"
+    },
+    "viola": {
+      "path": "Strings/Viola Section/susvib/ViolaEns_susvib_D3_v1_1.wav",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9a3a65b93d871964a666d6a86deec4d29425d828",
+      "size": 2789648,
+      "url": "https://api.github.com/repos/sgossner/VSCO-2-CE/git/blobs/9a3a65b93d871964a666d6a86deec4d29425d828"
+    },
+    "harp": {
+      "path": "Strings/Harp/KSHarp_A4_mf.wav",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "acbece38a84e886cb5516e0f29d6ff5d38900fe1",
+      "size": 2143618,
+      "url": "https://api.github.com/repos/sgossner/VSCO-2-CE/git/blobs/acbece38a84e886cb5516e0f29d6ff5d38900fe1"
+    },
+    "pizz": {
+      "path": "Strings/Cello Section/pizzT/pizzT_A2_v1_RR1.wav",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3e1fec71b531697030215d70a51889260324a225",
+      "size": 763418,
+      "url": "https://api.github.com/repos/sgossner/VSCO-2-CE/git/blobs/3e1fec71b531697030215d70a51889260324a225"
+    },
+    "trem": {
+      "path": "Strings/Cello Section/trem/trem_A2_v1_1.wav",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "01ce1406581e223d03d177428cc71f8d5dc29182",
+      "size": 1999418,
+      "url": "https://api.github.com/repos/sgossner/VSCO-2-CE/git/blobs/01ce1406581e223d03d177428cc71f8d5dc29182"
+    },
+    "timp": {
+      "path": "Percussion/Timpani/Timpani2_Hit_v1_rr1_Sum.wav",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0cf89f0c95be1cc91c8dea45d747bf924219b3e2",
+      "size": 1150296,
+      "url": "https://api.github.com/repos/sgossner/VSCO-2-CE/git/blobs/0cf89f0c95be1cc91c8dea45d747bf924219b3e2"
+    },
+    "drum": {
+      "path": "Percussion/BDrumNewhit_v5_rr1_Sum.wav",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6a3b5a0fdc56be45b6188c026b2221c31ba8ecb4",
+      "size": 588092,
+      "url": "https://api.github.com/repos/sgossner/VSCO-2-CE/git/blobs/6a3b5a0fdc56be45b6188c026b2221c31ba8ecb4"
+    },
+    "cymbal": {
+      "path": "Percussion/susCymb1-cresc-Median_v1.wav",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0e1de2b7a87d8873f177e123c6bb74436a236c0c",
+      "size": 2291710,
+      "url": "https://api.github.com/repos/sgossner/VSCO-2-CE/git/blobs/0e1de2b7a87d8873f177e123c6bb74436a236c0c"
+    },
+    "bell": {
+      "path": "Percussion/Glock/glock_medium_C5.wav",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "db079c70946137f543820b6a6ac023d0afaac47c",
+      "size": 1271310,
+      "url": "https://api.github.com/repos/sgossner/VSCO-2-CE/git/blobs/db079c70946137f543820b6a6ac023d0afaac47c"
+    },
+    "bow": {
+      "path": "Percussion/susCymb1-bow-1.wav",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "75e969385f977894570710348400f52fc4cf0bb5",
+      "size": 2873478,
+      "url": "https://api.github.com/repos/sgossner/VSCO-2-CE/git/blobs/75e969385f977894570710348400f52fc4cf0bb5"
+    },
+    "LICENSE": {
+      "path": "LICENSE",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "670154e3538863b2d9891fd5483160fbdfc89164",
+      "size": 6555,
+      "url": "https://api.github.com/repos/sgossner/VSCO-2-CE/git/blobs/670154e3538863b2d9891fd5483160fbdfc89164"
+    }
+  }
+}

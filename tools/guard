@@ -1,0 +1,162 @@
+#!/usr/bin/python3 -I
+"""Observe the film from the parent. Give the child no path to it."""
+import json
+import os
+from pathlib import Path
+import resource
+import shutil
+import subprocess
+import sys
+import time
+
+ROOT = Path(__file__).resolve().parents[1]
+Q = Path.home()/'EVEN HORIZON/renders/singularity/queue/four'
+BUILD = ROOT/'.local/build'
+M = 1 << 20
+ACTIONS = {'build': ['/bin/sh', 'tools/build'],
+           'test': ['python3', '-B', '-m', 'unittest', 'discover', '-s', 'tests', '-v'],
+           'isolation': ['python3', '-B', 'tools/check_isolation.py'],
+           'demo': ['./bin/eventgpu', 'demo'],
+           'info': ['./bin/eventgpu', 'info'],
+           'memory': ['./bin/eventgpu', 'memory'],
+           'validate': ['./bin/eventgpu', 'validate', 'examples/dense.json']}
+
+
+def tail(path, size=4096):
+    with path.open('rb') as f:
+        f.seek(max(0, os.fstat(f.fileno()).st_size - size))
+        return f.read().decode('utf8', 'replace').splitlines()
+
+
+def sample():
+    vals = list(map(int, Path('/proc/stat').read_text().splitlines()[0].split()[1:9]))
+    swap = sum(int(l.split()[1]) for l in Path('/proc/vmstat').read_text().splitlines()
+               if l.startswith(('pswpin ', 'pswpout ')))
+    return sum(vals), vals[3] + vals[4], swap
+
+
+def snapshot(prev):
+    a = sample()
+    busy = 1 - (a[1]-prev[1])/max(1, a[0]-prev[0])
+    mem = int(Path('/proc/meminfo').read_text().split('MemAvailable:')[1].split()[0])//1024
+    sensor = next(f.with_name('temp') for f in Path('/sys/class/thermal').glob('thermal_zone*/type')
+                  if f.read_text().strip() == 'x86_pkg_temp')
+    temp = int(sensor.read_text())/1000
+    stat = dict(temp_C=temp, available_MiB=mem, swap_pages=a[2]-prev[2], cpu_pct=round(100*busy, 1),
+                disk_GiB=round(shutil.disk_usage(ROOT).free/(1 << 30), 2))
+    if not Q.exists():
+        stat.update(queue='unavailable')
+        return a, stat
+    gov_path = Q/'governor.log'
+    gov = tail(gov_path, 512)[-1].split()
+    tele = max(Q.glob('telemetry-*.csv'))
+    rows = [r.split(',') for r in tail(tele, 1024) if r[:1].isdigit()]
+    stat.update(queue='recent' if 0 <= time.time()-min(tele.stat().st_mtime,gov_path.stat().st_mtime) < 24 else 'stale',
+                phase=gov[4], duty=gov[2], gpu_fraction=float(rows[-1][5]) if rows else None)
+    timings = [l.split() for l in tail(Q/'run.log') if l.startswith('four ') and l.split()[1][:1].isdigit()]
+    if timings:
+        recent = [float(l[3][:-1]) for l in timings[-8:]]
+        stat.update(last_frame_id=int(timings[-1][1].split('/')[0]), last_s=recent[-1],
+                    recent_mean_s=round(sum(recent)/len(recent), 2))
+    return a, stat
+
+
+def reason(s):
+    if s['queue'] != 'recent' or s.get('gpu_fraction') is None:
+        return 'unknown queue state'
+    if not 0 <= s['gpu_fraction'] <= 1 or 'last_s' not in s:
+        return 'invalid telemetry'
+    if s['phase'] in ('cooling','battery','sensor','memory') or s['duty']=='0%':
+        return 'production hold'
+    if not 0 < s['temp_C'] < 78:
+        return 'thermal headroom'
+    if s['available_MiB'] < 3300 or s['swap_pages'] or s['disk_GiB'] < 10:
+        return 'memory, swap or disk'
+    if s['cpu_pct'] > 55 or s['gpu_fraction'] > .90:
+        return 'host busy'
+    if s.get('last_s',0) > max(90, 2*s.get('recent_mean_s',0)):
+        return 'last frame stalled'
+    return ''
+
+
+def sandbox(action):
+    # Only this empty build tree is writable on the host. Do not mount HOME.
+    BUILD.mkdir(parents=True, exist_ok=True)
+    if BUILD.resolve() != BUILD:
+        raise ValueError('build tree cannot be a symlink')
+    args = ['bwrap','--die-with-parent','--unshare-all','--new-session','--clearenv',
+            '--ro-bind','/usr','/usr','--symlink','usr/lib','/lib','--symlink','usr/lib64','/lib64',
+            '--symlink','usr/bin','/bin','--proc','/proc','--dev','/dev','--tmpfs','/tmp',
+            '--ro-bind',str(ROOT),'/src','--chdir','/src',
+            '--setenv','PATH','/usr/bin:/bin','--setenv','HOME','/tmp',
+            '--setenv','LC_ALL','C.UTF-8','--setenv','PYTHONNOUSERSITE','1',
+            '--setenv','OMP_NUM_THREADS','1','--setenv','OPENBLAS_NUM_THREADS','1']
+    if action == 'build':
+        args += ['--bind',str(BUILD),'/src/.local/build']
+    for dev in Path('/sys/class/drm').glob('card[0-9]*'):
+        if dev.name[4:].isdigit():
+            for field in ('device','vendor'):
+                p = dev/'device'/field
+                if p.exists():
+                    args += ['--ro-bind',str(p.resolve()),str(p)]
+    return args + ['--'] + ACTIONS[action]
+
+
+def main():
+    action = sys.argv[1] if len(sys.argv)==2 else 'status'
+    if action not in (*ACTIONS, 'status'):
+        sys.exit('choose status, ' + ', '.join(ACTIONS))
+    os.chdir(ROOT)
+    os.nice(max(0, 19-os.nice(0)))
+    subprocess.run(['ionice','-c','3','-p',str(os.getpid())], check=True)
+    start = time.monotonic()
+    prev = sample()
+    time.sleep(.35)
+    prev, data = snapshot(prev)
+    entry = {'at':time.strftime('%Y-%m-%dT%H:%M:%S%z'), 'action':action,'before':data}
+    hold = reason(data)
+    rc = 0
+    if action == 'status' or hold:
+        entry['deferred'] = hold
+        rc = 75 if hold and action != 'status' else 0
+    else:
+        def limits():
+            for key, amount in ((resource.RLIMIT_AS,256*M),(resource.RLIMIT_CPU,3),
+                                (resource.RLIMIT_FSIZE,4*M),(resource.RLIMIT_CORE,0)):
+                resource.setrlimit(key,(amount,amount))
+        with subprocess.Popen(sandbox(action), preexec_fn=limits, stdin=subprocess.DEVNULL) as proc:
+            try:
+                while proc.poll() is None:
+                    try:
+                        proc.wait(.35)
+                    except subprocess.TimeoutExpired:
+                        prev, state = snapshot(prev)
+                        if reason(state) or time.monotonic()-start > 8:
+                            entry['aborted'] = reason(state) or 'timeout'
+                            proc.kill()
+                            break
+            finally:
+                if proc.poll() is None:
+                    proc.kill()
+                rc = proc.wait()
+        entry['peak_child_KiB'] = resource.getrusage(resource.RUSAGE_CHILDREN).ru_maxrss
+        time.sleep(.1)
+        entry['after'] = snapshot(prev)[1]
+    entry.update(exit=rc, elapsed_s=round(time.monotonic()-start,3))
+    logdir = ROOT/'.local'
+    logdir.mkdir(exist_ok=True)
+    if logdir.resolve() != logdir:
+        raise ValueError('log directory cannot be a symlink')
+    fd = os.open(logdir/'guard.jsonl', os.O_APPEND | os.O_WRONLY | os.O_CREAT | os.O_NOFOLLOW, 0o600)
+    with os.fdopen(fd,'a') as f:
+        print(json.dumps(entry),file=f)
+    print(json.dumps(entry),file=sys.stderr)
+    return rc
+
+
+if __name__=='__main__':
+    try:
+        sys.exit(main())
+    except (OSError,ValueError,IndexError,StopIteration,subprocess.SubprocessError) as exc:
+        print('guard unavailable, development deferred',type(exc).__name__,file=sys.stderr)
+        sys.exit(75)

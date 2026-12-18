@@ -1,0 +1,9 @@
+/target/
+/.local/
+/renders/
+*.part
+*.ehr
+/baseline/
+*.preview.png
+*.tiles/
+__pycache__/

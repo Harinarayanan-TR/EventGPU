@@ -1,0 +1,18 @@
+{
+  "inventory": "EventGPU 1.0 private source preview, Linux development host",
+  "observed": "2026-12-16",
+  "license": "NOASSERTION",
+  "vendored": [],
+  "components": [
+    {"name":"CPython and standard library","version":"3.10.12-1~22.04.19","use":"runtime and tests","licenseReview":"PSF-2.0 and included component notices"},
+    {"name":"glibc","version":"2.35-0ubuntu3.19","use":"host system runtime","licenseReview":"LGPL-2.1-or-later and file exceptions"},
+    {"name":"gcc-11","version":"11.4.0-1ubuntu1~22.04.5","use":"compiler","licenseReview":"GPL-3.0-or-later, check runtime exceptions"},
+    {"name":"binutils","version":"2.38-4ubuntu2.14","use":"assembler, linker and inspection","licenseReview":"GPL family and component exceptions"},
+    {"name":"dash","version":"0.5.11+git20210903+057cd650a4ed-3build1","use":"shell","licenseReview":"BSD and file-specific terms"},
+    {"name":"coreutils","version":"8.32-4.1ubuntu1.4","use":"build utilities","licenseReview":"GPL-3.0-or-later and component exceptions"},
+    {"name":"bubblewrap","version":"0.6.1-1ubuntu0.3","use":"local development guard","licenseReview":"LGPL-2.1 family"},
+    {"name":"util-linux","version":"2.37.2-4ubuntu3.6","use":"local guard ionice","licenseReview":"mixed, verify specific utility"},
+    {"name":"Linux kernel interfaces","version":"host","use":"mmap, telemetry, namespaces","licenseReview":"Linux UAPI rules"}
+  ],
+  "scope": "Direct dependencies and build tools only. No host packages distributed. Resolve transitive dependencies, file-level licenses and checksums before release."
+}

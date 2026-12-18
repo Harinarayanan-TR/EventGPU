@@ -1,0 +1,6 @@
+.local/
+__pycache__/
+*.py[cod]
+*.so
+*.o
+.env*

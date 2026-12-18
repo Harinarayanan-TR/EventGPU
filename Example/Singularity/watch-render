@@ -1,0 +1,4 @@
+#!/bin/bash
+# Dedicated terminal entry point for the 4K queue. Closing it leaves the job running.
+cd -- "$(dirname -- "$0")" || exit 1
+exec ./run.sh queue watch four

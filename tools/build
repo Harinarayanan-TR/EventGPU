@@ -1,0 +1,10 @@
+#!/bin/sh
+set -eu
+export LC_ALL=C SOURCE_DATE_EPOCH=0
+out=.local/build/libeventgpu.so
+mkdir -p .local/build
+gcc -std=c11 -Wall -Wextra -Werror -O2 -ftree-vectorize -fopt-info-vec-optimized -fPIC -fno-fast-math -ffp-contract=off \
+    -fexcess-precision=standard -shared -Wl,-z,relro,-z,now -Wl,--build-id=none \
+    -o "$out.tmp" native/cpu.c
+mv "$out.tmp" "$out"
+sha256sum "$out"
