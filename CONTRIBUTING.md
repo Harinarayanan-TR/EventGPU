@@ -1,7 +1,16 @@
-# Contribution guide
+# Contributing to EventGPU
 
-This checkout is private, pending ownership and license review. Do not publish patches or invite outside contributions until approval. A future contribution policy should preserve contributor ownership, require provenance and use the approved outbound terms for inbound contributions.
+Public contributions are welcome. Documentation fixes, small examples, portability reports, numerical checks, and tests on different hardware are all good starting points. Follow the [Code of Conduct](CODE_OF_CONDUCT.md). Report security problems through the private routes in [SECURITY.md](SECURITY.md).
 
-Keep changes scoped to one backend, pass, math contract or adapter. Include a failing synthetic case, reference result, rejection tests, resource bounds and the behavior on unsupported hardware. Extend [the specification](docs/SPEC.md) first for semantic changes. Preserve a scalar oracle. Keep optional backends removable and avoid linking driver dependencies into the reference path.
+## Submit a change
 
-Follow [the setup instructions](README.md) and record the compiler, flags, architecture, revision, commands and numerical comparison. Use the guard on the production host. Run automated checks on an isolated idle runner before review. Performance patches require raw samples, equal work and correctness gates. Never submit personal paths, tokens, production data or third-party assets. A second reviewer should verify native safety, license provenance and any numerical change. See [release gates](docs/RELEASE.md).
+1. Open an [issue](https://github.com/Harinarayanan-TR/EventGPU/issues) for a bug, proposed feature, or design change. Small fixes can go straight to a pull request.
+2. Fork the repository and create a branch from `main`. Keep each pull request focused. See [Getting started](docs/GETTING_STARTED.md) for setup and example commands.
+3. Add a small test or reproducible case where it helps. For rendering and compute changes, include the commands, platform, driver, expected result, and actual result. Performance comparisons should use the same workload and verify output quality.
+4. Open a pull request and describe what changed and how you verified it. For changes to graph semantics, update the [runtime specification](docs/SPEC.md) alongside the implementation.
+
+Keep credentials, personal data, production footage, and third-party media out of submissions. Use synthetic inputs for reproducers and credit dependencies or material you have permission to share.
+
+## Contribution terms
+
+By submitting a patch for inclusion, you agree that it may be distributed as part of EventGPU under the [PolyForm Noncommercial License 1.0.0](LICENSE). You retain copyright in your contribution and should submit only material you have the right to offer under those terms. Preserve required notices and applicable third-party terms. Commercial licensing requires separate permission from the applicable rights holders. See [NOTICE.md](NOTICE.md).

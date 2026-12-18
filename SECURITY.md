@@ -1,13 +1,13 @@
-# Security policy for the private preview
+# Security Policy
 
-Only run code from a reviewed local checkout. Send suspected vulnerabilities privately to the project owner through the existing private project channel. Include version, minimal synthetic reproducer, expected and observed behavior, and impact. Omit credentials, personal data, models and production files. Do not open public issues for vulnerabilities. Before any public release establish a monitored private reporting address, assign triage and disclosure owners, and test the route.
+## Report a vulnerability privately
 
-## Boundaries
+Use [GitHub's private vulnerability reporting page](https://github.com/Harinarayanan-TR/EventGPU/security/advisories/new) if the repository offers the form. If it is unavailable, contact the maintainer using the public email listed on the [maintainer's GitHub profile](https://github.com/Harinarayanan-TR). Please keep vulnerability details out of public issues, pull requests, and discussions.
 
-The JSON graph language has no arbitrary calls, file operations, shaders, jumps, custom binaries or pointer operands. Parsing, validation and admission are separate. Execution validates identifiers, definition order, type, dimensions, work, input lengths and finite values. Heap tokens check process ownership and requested byte ranges. CPU dispatch checks the native descriptor again. Limits and synchronous cancellation reduce risk. They do not make an in-process Python API, ctypes or native C pointers safe against hostile callers.
+Include the affected commit or version, operating system, hardware and driver where relevant, observed impact, and the smallest synthetic reproducer you can share. Remove credentials, personal information, and production data. Please allow time to investigate before publishing vulnerability details.
 
-The local development guard is for trusted tests. A trusted parent reads telemetry and launches fixed commands. Its namespace, minimal device directory, read-only source and limits protect production paths against accidental writes. [Bubblewrap](https://github.com/containers/bubblewrap) relies on launch policy. The guard does not establish a public multi-tenant sandbox. Resource limits are per process. A child can consume time between samples. Threads sharing a heap, hostile checkout contents, arbitrary user plugins and execution of untrusted native code are outside the threat model.
+## Runtime boundaries
 
-## Before accepting third-party workloads
+EventGPU validates graph operations, shapes, and resource requests. The Python runtime and native backend execute inside the calling process. Use reviewed code and trusted inputs. In particular, only supply trusted GLSL to the OpenGL backend. The local development guard limits accidental interference with other workloads. It is unsuitable as an isolation boundary for third-party workloads.
 
-Use a separate unprivileged worker per client, bounded IPC and file sizes, explicit quotas for total memory, CPU, PIDs and time, no unnecessary devices or secrets, restricted syscalls and a killable process group. Require authenticated artifact provenance, private caches and no executable search in writable directories. Validate shader capabilities, bounds and control flow before driver submission. Fence or discard partial work after faults. Test worker crash recovery, driver loss, mapping failure, cancellation, malformed programs, descriptor mutation and repeated allocation under address and undefined-behavior sanitizers. Review transitive dependencies, pinned hashes, license changes and vulnerability advisories before release. No privileged helper is required for this prototype.
+Experimental examples and backends are provided as is. Warranty exclusions and limits of liability are set out in the [license](LICENSE) and apply to the extent permitted by law.
