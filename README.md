@@ -18,6 +18,12 @@ EventGPU is an experimental compute and rendering toolkit for Linux x86-64. Its 
 | Singularity | The [4K black-hole rendering example](Example/Singularity/) contains the renderer and configuration for 7,200 frames at 4096 × 2160 and 30 fps. See the [scene configuration](Example/Singularity/singularity/edition.json) and [4K and 8K stills](Example/Singularity/Stills/). |
 | Star Explosion | The [post-credit scene example](Example/Star%20Explosion/) includes the procedural shock-breakout [model](Example/Star%20Explosion/eventray5/model.py) and [GLSL shader](Example/Star%20Explosion/eventray5/shock.glsl) rendered through EventGPU’s OpenGL compute grid. |
 
+## Rendered output
+
+![Gargantua black hole render from the Singularity example](Example/Singularity/Stills/gargantua-4k.png)
+
+[Gargantua · 4K](Example/Singularity/Stills/gargantua-4k.png) · [Eclipse · 4K](Example/Singularity/Stills/eclipse-4k.png) · [Blackwell · 8K](Example/Singularity/Stills/blackwell-8k.png)
+
 ## Quick start
 
 Run the CPU reference demo from the repository root with Python 3.10 or newer.
